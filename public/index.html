@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CampusFlow | Academic Management Suite</title><link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <aside class="sidebar">
+    <div class="brand"><span class="brand-icon">E</span><span>Edu<span class="brand-light">Nexa</span><small>ACADEMIC MANAGEMENT</small></span></div>
+    <p class="nav-label">WORKSPACE</p>
+    <button class="nav-item active" data-page="dashboard">▦ <span>Dashboard</span></button>
+    <button class="nav-item" data-page="students">♙ <span>Students</span></button>
+    <button class="nav-item" data-page="attendance">◷ <span>Attendance</span></button>
+    <button class="nav-item" data-page="marks">▤ <span>Marks & Results</span></button>
+    <button class="nav-item" data-page="reports">▥ <span>Reports</span></button>
+    <div class="sidebar-bottom"><div class="avatar">QA</div><div><b>Workspace Admin</b><small>Academic operations</small></div></div>
+  </aside>
+
+  <main class="main">
+    <header class="topbar"><div><p class="crumb">CAMPUSFLOW WORKSPACE / <b id="page-crumb">DASHBOARD</b></p><h1 id="page-title">Dashboard overview</h1></div><div class="top-right"><span class="live-dot"></span> Workspace overview <div class="top-avatar">A</div></div></header>
+
+    <section id="dashboard-page" class="page active">
+      <div class="welcome"><div><span class="eyebrow">OVERVIEW</span><h2>Welcome back, Admin</h2><p>Here’s your institution’s academic overview.</p></div><div class="date-pill" id="today-date"></div></div>
+      <div class="stats-grid">
+        <article class="stat-card"><div class="stat-icon blue">♙</div><span>Total students</span><strong id="total-students">0</strong><small>Registered learners</small></article>
+        <article class="stat-card"><div class="stat-icon green">✓</div><span>Active students</span><strong id="active-students">0</strong><small>Currently enrolled</small></article>
+        <article class="stat-card"><div class="stat-icon orange">◷</div><span>Avg. attendance</span><strong id="average-attendance">0%</strong><small>Across recorded days</small></article>
+        <article class="stat-card"><div class="stat-icon purple">★</div><span>Average marks</span><strong id="average-marks">0</strong><small>Across recorded exams</small></article>
+      </div>
+      <div class="content-grid"><article class="card"><div class="card-head"><div><h3>Students by department</h3><p>Current student distribution</p></div><span class="mini-tag">LIVE DATA</span></div><div id="department-chart" class="bar-list"></div></article>
+      <article class="card quick-card"><div class="card-head"><div><h3>Quick actions</h3><p>Common admin tasks</p></div></div><button class="quick-action" data-go="students"><span class="quick-icon blue">＋</span><span><b>Register a student</b><small>Add a new student profile</small></span><i>→</i></button><button class="quick-action" data-go="attendance"><span class="quick-icon orange">◷</span><span><b>Mark attendance</b><small>Record today's attendance</small></span><i>→</i></button><button class="quick-action" data-go="marks"><span class="quick-icon purple">▤</span><span><b>Add examination marks</b><small>Update academic performance</small></span><i>→</i></button></article></div>
+    </section>
+
+    <section id="students-page" class="page">
+      <div class="page-intro"><div><h2>Student directory</h2><p>Manage student profiles, departments and academic years.</p></div><button id="add-student-toggle" class="primary">＋ Add student</button></div>
+      <article id="student-form-card" class="card form-card hidden"><div class="card-head"><div><h3 id="student-form-title">Register new student</h3><p>Enter the student's profile information.</p></div><span class="mini-tag">PROFILE</span></div>
+        <form id="student-form" class="form-grid">
+          <input type="hidden" id="student-id">
+          <label>Full name<input id="student-name" required placeholder="e.g. Ananya Kumar"></label>
+          <label>Email address<input id="student-email" type="email" required placeholder="ananya@campusflow.edu"></label>
+          <label>Registration number<input id="student-reg" required placeholder="CSE2026001"></label>
+          <label>Department<select id="student-dept" required><option value="">Select department</option><option>Computer Science</option><option>Electronics</option><option>Information Technology</option><option>Mechanical</option><option>Civil</option></select></label>
+          <label>Academic year<select id="student-year" required><option value="">Select year</option><option value="1">Year 1</option><option value="2">Year 2</option><option value="3">Year 3</option><option value="4">Year 4</option></select></label>
+          <div class="form-buttons"><button class="primary" type="submit" id="student-save">Save student</button><button class="secondary" type="button" id="student-cancel">Cancel</button></div>
+          <p id="student-message" class="message full"></p>
+        </form>
+      </article>
+      <article class="card"><div class="toolbar"><div><h3>All students</h3><p id="student-total-label">Loading records...</p></div><div class="filters"><input id="student-search" placeholder="Search name, email or reg. no."><select id="department-filter"><option value="">All departments</option><option>Computer Science</option><option>Electronics</option><option>Information Technology</option><option>Mechanical</option><option>Civil</option></select><select id="year-filter"><option value="">All years</option><option value="1">Year 1</option><option value="2">Year 2</option><option value="3">Year 3</option><option value="4">Year 4</option></select></div></div>
+        <div class="table-wrap"><table><thead><tr><th>Student</th><th>Reg. number</th><th>Department</th><th>Year</th><th>Status</th><th>Actions</th></tr></thead><tbody id="students-body"></tbody></table><div id="students-empty" class="empty hidden">No matching students found.</div></div>
+      </article>
+    </section>
+
+    <section id="attendance-page" class="page">
+      <div class="page-intro"><div><h2>Attendance management</h2><p>Record daily attendance and review student participation.</p></div></div>
+      <article class="card form-card"><div class="card-head"><div><h3>Record attendance</h3><p>One attendance entry per student per date.</p></div><span class="mini-tag">DAILY RECORD</span></div>
+        <form id="attendance-form" class="inline-form"><label>Student<select id="attendance-student" required></select></label><label>Date<input id="attendance-date" type="date" required></label><label>Status<select id="attendance-status"><option>Present</option><option>Absent</option></select></label><button class="primary" type="submit">Save attendance</button></form><p id="attendance-message" class="message"></p>
+      </article>
+      <article class="card"><div class="card-head"><div><h3>Attendance records</h3><p>Recorded student attendance history.</p></div></div><div class="table-wrap"><table><thead><tr><th>Student</th><th>Registration no.</th><th>Date</th><th>Status</th></tr></thead><tbody id="attendance-body"></tbody></table></div></article>
+    </section>
+
+    <section id="marks-page" class="page">
+      <div class="page-intro"><div><h2>Marks & results</h2><p>Record examination marks and review academic performance.</p></div></div>
+      <article class="card form-card"><div class="card-head"><div><h3>Add examination marks</h3><p>Marks must be between 0 and 100.</p></div><span class="mini-tag">ASSESSMENT</span></div>
+        <form id="marks-form" class="inline-form"><label>Student<select id="marks-student" required></select></label><label>Subject<input id="marks-subject" required placeholder="Database Systems"></label><label>Exam<input id="marks-exam" required placeholder="Internal 1"></label><label>Marks (0–100)<input id="marks-score" type="number" min="0" max="100" required placeholder="85"></label><button class="primary" type="submit">Save marks</button></form><p id="marks-message" class="message"></p>
+      </article>
+      <article class="card"><div class="card-head"><div><h3>Marks register</h3><p>Recorded examination results.</p></div></div><div class="table-wrap"><table><thead><tr><th>Student</th><th>Registration no.</th><th>Subject</th><th>Exam</th><th>Marks</th></tr></thead><tbody id="marks-body"></tbody></table></div></article>
+    </section>
+
+    <section id="reports-page" class="page">
+      <div class="page-intro"><div><h2>Academic reports</h2><p>Review department distribution, attendance and student performance.</p></div></div>
+      <div class="report-grid"><article class="card"><div class="card-head"><div><h3>Department summary</h3><p>Student count by department</p></div></div><div id="report-departments" class="bar-list"></div></article>
+      <article class="card"><div class="card-head"><div><h3>Attendance report</h3><p>Attendance percentage by student</p></div></div><div class="table-wrap"><table><thead><tr><th>Student</th><th>Recorded days</th><th>Attendance</th></tr></thead><tbody id="report-attendance"></tbody></table></div></article>
+      <article class="card wide"><div class="card-head"><div><h3>Academic performance</h3><p>Average marks and calculated grade</p></div></div><div class="table-wrap"><table><thead><tr><th>Student</th><th>Reg. number</th><th>Average marks</th><th>Grade</th></tr></thead><tbody id="report-performance"></tbody></table></div></article></div>
+    </section>
+    <footer>CampusFlow <span>•</span> Academic management platform <span>•</span> Student information system</footer>
+  </main>
+  <div id="toast" class="toast" role="status"></div>
+  <script src="app.js"></script>
+</body></html>
